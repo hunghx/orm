@@ -9,9 +9,11 @@ import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
 @Component
 public class UniquePhoneValidator implements ConstraintValidator<UniquePhone, String> {
-    @Autowired
-    private ICustomerService customerService;
+    private final ICustomerService customerService;
 
+    public UniquePhoneValidator(ICustomerService customerService) {
+        this.customerService = customerService;
+    }
     @Override
     public boolean isValid(String phone, ConstraintValidatorContext constraintValidatorContext) {
         return phone != null && !customerService.checkPhoneExist(phone);

@@ -10,8 +10,11 @@ import javax.validation.ConstraintValidatorContext;
 
 @Component
 public class UniqueEmailValidator implements ConstraintValidator<UniqueEmail, String> {
-    @Autowired
-    private ICustomerService customerService;
+    private final ICustomerService customerService;
+
+    public UniqueEmailValidator(ICustomerService customerService) {
+        this.customerService = customerService;
+    }
 
     @Override
     public boolean isValid(String email, ConstraintValidatorContext constraintValidatorContext) {

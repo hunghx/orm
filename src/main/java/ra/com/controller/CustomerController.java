@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import ra.com.model.dto.CustomerAdd;
 import ra.com.model.entity.Customer;
 import ra.com.model.service.ICustomerService;
 
@@ -28,13 +29,13 @@ public class CustomerController {
 
     @GetMapping("/add")
     public String getFormAddCustomer(Model model) {
-        model.addAttribute("customer", new Customer());
+        model.addAttribute("customer", new CustomerAdd());
         return "customer/addCustomer";
     }
 
     @PostMapping("/add")
     public String addCustomer(
-            @Valid @ModelAttribute("customer") Customer customer,
+             @ModelAttribute("customer") CustomerAdd customer,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes,
             Model model

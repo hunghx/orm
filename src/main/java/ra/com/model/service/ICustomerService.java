@@ -1,5 +1,6 @@
 package ra.com.model.service;
 
+import ra.com.model.dto.CustomerAdd;
 import ra.com.model.entity.Customer;
 
 import java.util.List;
@@ -9,7 +10,7 @@ public interface ICustomerService {
 
     Customer findById(Long id);
 
-    boolean save(Customer customer);
+    boolean save(CustomerAdd customer);
 
     boolean update(Customer customer);
 

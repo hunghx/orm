@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ra.com.model.dao.ICustomerDao;
+import ra.com.model.dto.CustomerAdd;
 import ra.com.model.entity.Customer;
 import ra.com.model.service.ICustomerService;
 
@@ -25,8 +26,14 @@ public class CustomerServiceImpl implements ICustomerService {
     }
 
     @Override
-    public boolean save(Customer customer) {
-        return customerDao.save(customer);
+    public boolean save(CustomerAdd customer) {
+        Customer en = new Customer();
+        en.setEmail(customer.getEmail());
+        en.setUsername(customer.getUsername());
+        en.setPhone(customer.getPhone());
+        en.setPassword(customer.getPassword());
+        en.setRole(customer.getRole());
+        return customerDao.save(en);
     }
 
     @Override

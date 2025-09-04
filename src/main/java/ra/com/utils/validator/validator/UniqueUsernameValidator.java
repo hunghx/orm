@@ -10,8 +10,11 @@ import javax.validation.ConstraintValidatorContext;
 
 @Component
 public class UniqueUsernameValidator implements ConstraintValidator<UniqueUsername, String> {
-    @Autowired
-    private ICustomerService customerService;
+    private final ICustomerService customerService;
+
+    public UniqueUsernameValidator(ICustomerService customerService) {
+        this.customerService = customerService;
+    }
 
     @Override
     public boolean isValid(String username, ConstraintValidatorContext constraintValidatorContext) {
