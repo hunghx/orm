@@ -15,31 +15,26 @@ public class CustomerServiceImpl implements ICustomerService {
     private ICustomerDao customerDao;
 
     @Override
-    @Transactional(readOnly = true)
     public List<Customer> findAll() {
         return customerDao.findAll();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Customer findById(Long id) {
         return customerDao.findById(id);
     }
 
     @Override
-    @Transactional
     public boolean save(Customer customer) {
         return customerDao.save(customer);
     }
 
     @Override
-    @Transactional
     public boolean update(Customer customer) {
         return customerDao.update(customer);
     }
 
     @Override
-    @Transactional
     public boolean delete(Long id) {
         Customer customer = customerDao.findById(id);
         if (customer != null) {
@@ -50,19 +45,16 @@ public class CustomerServiceImpl implements ICustomerService {
     }
 
     @Override
-    @Transactional
     public boolean checkEmailExist(String email) {
         return customerDao.checkEmailExist(email);
     }
 
     @Override
-    @Transactional
     public boolean checkUsernameExist(String username) {
         return customerDao.checkUsernameExist(username);
     }
 
     @Override
-    @Transactional
     public boolean checkPhoneExist(String phone) {
         return customerDao.checkPhoneExist(phone);
     }

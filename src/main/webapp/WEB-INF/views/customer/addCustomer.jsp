@@ -77,7 +77,7 @@
 <div class="container">
     <h2>Thêm Mới Khách Hàng</h2>
     <form:form modelAttribute="customer" method="post">
-        <form:input path="id" type="hidden"/>
+<%--        <form:input path="id" type="hidden"/>--%>
 
         <div class="form-group">
             <label for="username">Username:</label>
